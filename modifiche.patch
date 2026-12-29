@@ -3456,3 +3456,98 @@ index 8504159..82456a7 100644
      } else {
          // Fallback: Fetch the file directly with progress
          const res = await fetch(url);
+diff --git a/src/components/tools/markdown-to-pdf/MarkdownToPDFTool.tsx b/src/components/tools/markdown-to-pdf/MarkdownToPDFTool.tsx
+index 0fcf919..b1a0263 100644
+--- a/src/components/tools/markdown-to-pdf/MarkdownToPDFTool.tsx
++++ b/src/components/tools/markdown-to-pdf/MarkdownToPDFTool.tsx
+@@ -10,7 +10,7 @@ import { Card } from '@/components/ui/Card';
+ import { markdownToPDF, type MarkdownPageSize, type MarkdownTheme } from '@/lib/pdf/processors/markdown-to-pdf';
+ import { FileType, Upload, Type, Eye, EyeOff } from 'lucide-react';
+ import { marked } from 'marked';
+-import { sanitizeHtml } from '@/lib/utils/html-sanitizer';
++import { sanitizeUntrustedHtml } from '@/lib/utils/html-sanitizer';
+ 
+ export interface MarkdownToPDFToolProps {
+     /** Custom class name */
+@@ -303,7 +303,7 @@ Enjoy converting your Markdown to PDF!
+                                         prose prose-sm max-w-none
+                                         ${theme === 'dark' ? 'bg-gray-900 text-white prose-invert' : 'bg-white'}
+                                     `}
+-                                    dangerouslySetInnerHTML={{ __html: sanitizeHtml(previewHtml) }}
++                                    dangerouslySetInnerHTML={{ __html: sanitizeUntrustedHtml(previewHtml) }}
+                                 />
+                             </div>
+                         )}
+diff --git a/src/components/tools/pdf-to-markdown/PDFToMarkdownTool.tsx b/src/components/tools/pdf-to-markdown/PDFToMarkdownTool.tsx
+index 53123fb..7748827 100644
+--- a/src/components/tools/pdf-to-markdown/PDFToMarkdownTool.tsx
++++ b/src/components/tools/pdf-to-markdown/PDFToMarkdownTool.tsx
+@@ -11,7 +11,7 @@ import { Button } from '@/components/ui/Button';
+ import { Card } from '@/components/ui/Card';
+ import { pdfToMarkdown } from '@/lib/pdf/processors/pdf-to-markdown';
+ import type { UploadedFile, ProcessOutput } from '@/types/pdf';
+-import { sanitizeHtml } from '@/lib/utils/html-sanitizer';
++import { sanitizeUntrustedHtml } from '@/lib/utils/html-sanitizer';
+ 
+ /**
+  * Generate a unique ID for files
+@@ -398,7 +398,7 @@ export function PDFToMarkdownTool({ className = '' }: PDFToMarkdownToolProps) {
+                                     prose-td:p-2 prose-td:border prose-td:border-gray-300
+                                     dark:prose-code:bg-gray-800 dark:prose-code:text-gray-200
+                                     dark:prose-th:bg-gray-800 dark:prose-td:border-gray-700 dark:prose-th:border-gray-700"
+-                                    dangerouslySetInnerHTML={{ __html: sanitizeHtml(htmlContent) }}
++                                    dangerouslySetInnerHTML={{ __html: sanitizeUntrustedHtml(htmlContent) }}
+                                 />
+                             ) : (
+                                 <pre className="p-4 rounded-lg bg-[hsl(var(--color-muted))] text-[hsl(var(--color-foreground))] overflow-x-auto text-sm font-mono whitespace-pre-wrap break-words">
+diff --git a/src/lib/pdf/processors/markdown-to-pdf.ts b/src/lib/pdf/processors/markdown-to-pdf.ts
+index cb142cb..73e7e05 100644
+--- a/src/lib/pdf/processors/markdown-to-pdf.ts
++++ b/src/lib/pdf/processors/markdown-to-pdf.ts
+@@ -12,6 +12,7 @@ import type {
+ } from '@/types/pdf';
+ import { PDFErrorCode } from '@/types/pdf';
+ import { BasePDFProcessor } from '../processor';
++import { sanitizeUntrustedHtml } from '@/lib/utils/html-sanitizer';
+ 
+ 
+ /**
+@@ -322,7 +323,8 @@ export class MarkdownToPDFProcessor extends BasePDFProcessor {
+             this.updateProgress(20, 'Converting Markdown to HTML...');
+ 
+             // Convert markdown to HTML
+-            const htmlContent = await simpleMarkdownToHtml(markdownContent, mdOptions.gfm, mdOptions.syntaxHighlight);
++            // il Markdown è di chi carica il file: niente script, eventi o indirizzi pericolosi nella pagina
++            const htmlContent = sanitizeUntrustedHtml(await simpleMarkdownToHtml(markdownContent, mdOptions.gfm, mdOptions.syntaxHighlight));
+ 
+             if (this.checkCancelled()) {
+                 return this.createErrorOutput(
+@@ -387,6 +389,7 @@ export class MarkdownToPDFProcessor extends BasePDFProcessor {
+ 
+             // Create an iframe to isolate rendering (prevents layout changes on main page)
+             const iframe = document.createElement('iframe');
++            iframe.setAttribute('sandbox', 'allow-same-origin'); // nel riquadro non gira nessuno script
+             iframe.style.cssText = `
+                 position: fixed;
+                 left: -9999px;
+diff --git a/src/lib/utils/html-sanitizer.ts b/src/lib/utils/html-sanitizer.ts
+index 1f11789..878594f 100644
+--- a/src/lib/utils/html-sanitizer.ts
++++ b/src/lib/utils/html-sanitizer.ts
+@@ -2,6 +2,16 @@
+  * HTML Sanitization utilities
+  * Prevents XSS attacks when rendering user-generated HTML content
+  */
++import DOMPurify from 'dompurify';
++
++/**
++ * HTML nato da un file dell'utente (Markdown, testo di un PDF): si pulisce sul DOM vero con DOMPurify.
++ * sanitizeHtml() qui sotto lavora con le espressioni regolari e va bene solo per i testi dell'app.
++ */
++export function sanitizeUntrustedHtml(html: string): string {
++  if (typeof window === 'undefined') return '';
++  return DOMPurify.sanitize(html, { USE_PROFILES: { html: true }, FORBID_TAGS: ['style', 'form', 'button', 'textarea', 'select'] });
++}
+ 
+ // Allowed HTML tags for safe rendering
+ const ALLOWED_TAGS = new Set([
