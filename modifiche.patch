@@ -191,7 +191,7 @@ index 44bf46b..fe62720 100644
      "toolbox": "Tool Box",
      "dragToAdd": "Drag or double-click a tool to add it to the workflow",
 diff --git a/messages/it.json b/messages/it.json
-index 2a6a0bc..d0ed06d 100644
+index 2a6a0bc..8b825c9 100644
 --- a/messages/it.json
 +++ b/messages/it.json
 @@ -1,28 +1,28 @@
@@ -205,7 +205,7 @@ index 2a6a0bc..d0ed06d 100644
      "tools": {
        "title": "Tutti gli Strumenti PDF",
 -      "description": "Esplora oltre 67 strumenti PDF professionali. Unisci, dividi, comprimi, converti, modifica e proteggi i tuoi PDF gratuitamente."
-+      "description": "Esplora oltre 130 strumenti PDF professionali. Unisci, dividi, comprimi, converti, modifica e proteggi i tuoi PDF gratuitamente."
++      "description": "Esplora 130 strumenti PDF professionali. Unisci, dividi, comprimi, converti, modifica e proteggi i tuoi PDF gratuitamente."
      },
      "about": {
        "title": "Informazioni",
@@ -284,7 +284,7 @@ index 2a6a0bc..d0ed06d 100644
 -          "question": "Cos'è PDFCraft?",
 -          "answer": "PDFCraft è un kit di strumenti PDF gratuito e attento alla privacy che funziona interamente nel tuo browser. Offre oltre 80 strumenti professionali per modificare, convertire, unire, dividere e proteggere i PDF senza caricare nulla su server."
 +          "question": "Cos'è PDFViky?",
-+          "answer": "PDFViky è un kit di strumenti PDF gratuito e attento alla privacy che funziona interamente nel tuo browser. Offre oltre 130 strumenti professionali per modificare, convertire, unire, dividere e proteggere i PDF senza caricare nulla su server."
++          "answer": "PDFViky è un kit di strumenti PDF gratuito e attento alla privacy che funziona interamente nel tuo browser. Offre 130 strumenti professionali per modificare, convertire, unire, dividere e proteggere i PDF senza caricare nulla su server."
          },
          "isFree": {
 -          "question": "PDFCraft è davvero gratuito?",
@@ -315,7 +315,7 @@ index 2a6a0bc..d0ed06d 100644
          "operations": {
            "question": "Quali operazioni PDF posso eseguire?",
 -          "answer": "PDFCraft offre oltre 67 strumenti tra cui: unisci, dividi, comprimi, converti (in/da immagini, testo, JSON), modifica, annota, firma, aggiungi filigrane, crittografa/decrittografa, OCR e molti altri."
-+          "answer": "PDFViky offre oltre 130 strumenti tra cui: unisci, dividi, comprimi, converti (in/da immagini, testo, JSON), modifica, annota, firma, aggiungi filigrane, crittografa/decrittografa, OCR e molti altri."
++          "answer": "PDFViky offre 130 strumenti tra cui: unisci, dividi, comprimi, converti (in/da immagini, testo, JSON), modifica, annota, firma, aggiungi filigrane, crittografa/decrittografa, OCR e molti altri."
          },
          "merge": {
            "question": "Posso unire più file PDF?",
@@ -397,7 +397,7 @@ index 2a6a0bc..d0ed06d 100644
        "powerful": {
          "title": "Strumenti potenti",
 -        "description": "Oltre 67 strumenti professionali per tutte le tue esigenze."
-+        "description": "Oltre 130 strumenti professionali per tutte le tue esigenze."
++        "description": "130 strumenti professionali per tutte le tue esigenze."
        }
      },
      "popularTools": {
@@ -1622,7 +1622,7 @@ index 8dd2576..db64d33 100644
 +  return <LicenzaPageClient locale={locale as Locale} />;
  }
 diff --git a/src/app/[locale]/privacy/PrivacyPageClient.tsx b/src/app/[locale]/privacy/PrivacyPageClient.tsx
-index 9050b48..449ff86 100644
+index 9050b48..3679899 100644
 --- a/src/app/[locale]/privacy/PrivacyPageClient.tsx
 +++ b/src/app/[locale]/privacy/PrivacyPageClient.tsx
 @@ -1,7 +1,10 @@
@@ -1733,7 +1733,7 @@ index 9050b48..449ff86 100644
                    </Card>
                  );
                })}
-@@ -84,168 +85,46 @@ export default function PrivacyPageClient({ locale }: PrivacyPageClientProps) {
+@@ -84,168 +85,45 @@ export default function PrivacyPageClient({ locale }: PrivacyPageClientProps) {
            </div>
          </section>
  
@@ -1826,11 +1826,10 @@ index 9050b48..449ff86 100644
 -              </ul>
 -              <p className="text-[hsl(var(--color-muted-foreground))] mb-4">
 -                This data is stored only on your device and is not transmitted to us.
-+              <h2 className={titolo}>4. Strumenti che contattano un servizio</h2>
++              <h2 className={titolo}>4. Lo strumento che contatta un servizio</h2>
 +              <p className={testo}>
-+                Pochi strumenti, e solo quando li usi, parlano con un servizio che scegli tu: la marca temporale (il
-+                servizio di marcatura) e la firma con un servizio di firma remota. In questi casi il servizio riceve
-+                ciò che serve all’operazione.
++                Uno solo, e solo quando lo usi: la firma con un servizio di firma remota, che scegli tu. In quel caso il
++                servizio riceve ciò che serve all’operazione.
                </p>
  
 -              <h2 className="text-2xl font-bold text-[hsl(var(--color-foreground))] mt-8 mb-4">
@@ -2592,6 +2591,21 @@ index e75c524..39e9880 100644
    const [ocrOutputFormat, setOcrOutputFormat] = useState<'searchable-pdf' | 'text' | 'markdown'>('searchable-pdf');
    const [ocrEnhanceContrast, setOcrEnhanceContrast] = useState<boolean>(true);
  
+diff --git a/src/components/studio/studio-processors.ts b/src/components/studio/studio-processors.ts
+index d7d174d..2b2344d 100644
+--- a/src/components/studio/studio-processors.ts
++++ b/src/components/studio/studio-processors.ts
+@@ -178,8 +178,8 @@ export function normalizeStudioToolId(id: string): string {
+   return ALIASES[id] || id;
+ }
+ 
+-// Generate complete Studio tools catalog
+-export const STUDIO_TOOLS: StudioToolConfig[] = allTools.map((tool) => {
++// Generate complete Studio tools catalog (PDFViky: senza gli strumenti spenti)
++export const STUDIO_TOOLS: StudioToolConfig[] = allTools.filter((tool) => !tool.disabled).map((tool) => {
+   return {
+     id: tool.id,
+     slug: tool.slug,
 diff --git a/src/components/studio/tool-options/ExportToolOptions.tsx b/src/components/studio/tool-options/ExportToolOptions.tsx
 index 53a6e89..09e14d3 100644
 --- a/src/components/studio/tool-options/ExportToolOptions.tsx
@@ -2668,6 +2682,28 @@ index 9d54805..c122284 100644
                className="w-full h-[700px] border-0"
                title="PDF Editor"
                sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-downloads"
+diff --git a/src/components/tools/markdown-to-pdf/MarkdownToPDFTool.tsx b/src/components/tools/markdown-to-pdf/MarkdownToPDFTool.tsx
+index 0fcf919..b1a0263 100644
+--- a/src/components/tools/markdown-to-pdf/MarkdownToPDFTool.tsx
++++ b/src/components/tools/markdown-to-pdf/MarkdownToPDFTool.tsx
+@@ -10,7 +10,7 @@ import { Card } from '@/components/ui/Card';
+ import { markdownToPDF, type MarkdownPageSize, type MarkdownTheme } from '@/lib/pdf/processors/markdown-to-pdf';
+ import { FileType, Upload, Type, Eye, EyeOff } from 'lucide-react';
+ import { marked } from 'marked';
+-import { sanitizeHtml } from '@/lib/utils/html-sanitizer';
++import { sanitizeUntrustedHtml } from '@/lib/utils/html-sanitizer';
+ 
+ export interface MarkdownToPDFToolProps {
+     /** Custom class name */
+@@ -303,7 +303,7 @@ Enjoy converting your Markdown to PDF!
+                                         prose prose-sm max-w-none
+                                         ${theme === 'dark' ? 'bg-gray-900 text-white prose-invert' : 'bg-white'}
+                                     `}
+-                                    dangerouslySetInnerHTML={{ __html: sanitizeHtml(previewHtml) }}
++                                    dangerouslySetInnerHTML={{ __html: sanitizeUntrustedHtml(previewHtml) }}
+                                 />
+                             </div>
+                         )}
 diff --git a/src/components/tools/ocr/OCRPDFTool.tsx b/src/components/tools/ocr/OCRPDFTool.tsx
 index 4e08134..e2d2f6f 100644
 --- a/src/components/tools/ocr/OCRPDFTool.tsx
@@ -2690,6 +2726,28 @@ index 4e08134..e2d2f6f 100644
  
    return (
      <div className={`space-y-6 ${className}`.trim()}>
+diff --git a/src/components/tools/pdf-to-markdown/PDFToMarkdownTool.tsx b/src/components/tools/pdf-to-markdown/PDFToMarkdownTool.tsx
+index 53123fb..7748827 100644
+--- a/src/components/tools/pdf-to-markdown/PDFToMarkdownTool.tsx
++++ b/src/components/tools/pdf-to-markdown/PDFToMarkdownTool.tsx
+@@ -11,7 +11,7 @@ import { Button } from '@/components/ui/Button';
+ import { Card } from '@/components/ui/Card';
+ import { pdfToMarkdown } from '@/lib/pdf/processors/pdf-to-markdown';
+ import type { UploadedFile, ProcessOutput } from '@/types/pdf';
+-import { sanitizeHtml } from '@/lib/utils/html-sanitizer';
++import { sanitizeUntrustedHtml } from '@/lib/utils/html-sanitizer';
+ 
+ /**
+  * Generate a unique ID for files
+@@ -398,7 +398,7 @@ export function PDFToMarkdownTool({ className = '' }: PDFToMarkdownToolProps) {
+                                     prose-td:p-2 prose-td:border prose-td:border-gray-300
+                                     dark:prose-code:bg-gray-800 dark:prose-code:text-gray-200
+                                     dark:prose-th:bg-gray-800 dark:prose-td:border-gray-700 dark:prose-th:border-gray-700"
+-                                    dangerouslySetInnerHTML={{ __html: sanitizeHtml(htmlContent) }}
++                                    dangerouslySetInnerHTML={{ __html: sanitizeUntrustedHtml(htmlContent) }}
+                                 />
+                             ) : (
+                                 <pre className="p-4 rounded-lg bg-[hsl(var(--color-muted))] text-[hsl(var(--color-foreground))] overflow-x-auto text-sm font-mono whitespace-pre-wrap break-words">
 diff --git a/src/components/tools/stamps/StampsTool.tsx b/src/components/tools/stamps/StampsTool.tsx
 index 8a74a62..e52a24a 100644
 --- a/src/components/tools/stamps/StampsTool.tsx
@@ -2731,12 +2789,34 @@ index 76de7ad..d935356 100644
                      { value: 'eng', labelKey: 'English' },
                      { value: 'chi_sim', labelKey: '简体中文' },
                      { value: 'chi_tra', labelKey: '繁體中文' },
+diff --git a/src/components/workflow/ToolSidebar.tsx b/src/components/workflow/ToolSidebar.tsx
+index da329d8..b51fa2f 100644
+--- a/src/components/workflow/ToolSidebar.tsx
++++ b/src/components/workflow/ToolSidebar.tsx
+@@ -2,7 +2,7 @@
+ 
+ import React, { useState, useMemo, useRef, useEffect } from 'react';
+ import { useTranslations, useLocale } from 'next-intl';
+-import { tools } from '@/config/tools';
++import { tools as allTools } from '@/config/tools';
+ import { getToolContent } from '@/config/tool-content';
+ import { ToolNodeData } from '@/types/workflow';
+ import * as LucideIcons from 'lucide-react';
+@@ -10,6 +10,8 @@ import { Search, ChevronDown, ChevronRight, GripVertical, PanelLeftClose, PanelL
+ import { Locale } from '@/lib/i18n/config';
+ import { WORKFLOW_TOOL_DROP_EVENT } from './dragEvents';
+ 
++const tools = allTools.filter((tool) => !tool.disabled); // PDFViky: senza gli strumenti spenti
++
+ interface ToolSidebarProps {
+     onDragStart: (event: React.DragEvent, nodeData: ToolNodeData) => void;
+     onDragEnd?: () => void;
 diff --git a/src/config/pdfviky.ts b/src/config/pdfviky.ts
 new file mode 100644
-index 0000000..1a7b85d
+index 0000000..b1edbba
 --- /dev/null
 +++ b/src/config/pdfviky.ts
-@@ -0,0 +1,43 @@
+@@ -0,0 +1,44 @@
 +/**
 + * PDFViky: da dove viene questa versione e che cosa è stato cambiato.
 + * Sono i dati che la pagina «Licenza e sorgente» mostra (licenza AGPL-3.0, articoli 5 e 13).
@@ -2750,7 +2830,7 @@ index 0000000..1a7b85d
 +    data: '8 novembre 2026',
 +  },
 +  /** data dell'ultima modifica fatta per tornil.it */
-+  modificato: '12 novembre 2026',
++  modificato: '30 dicembre 2026',
 +  modifiche: [
 +    'nome cambiato in PDFViky; tolti logo, contatti e profili di PDFCraft;',
 +    'una sola lingua, l’italiano; aggiunto l’italiano al riconoscimento del testo (OCR);',
@@ -2760,6 +2840,7 @@ index 0000000..1a7b85d
 +    'il motore di conversione dei documenti di Office viaggia compresso e a pezzi;',
 +    'pagina sulla riservatezza riscritta e pagina dei contatti sostituita da questa;',
 +    'spento lo strumento «DjVu in PDF», che dipendeva da una libreria scaricata da un altro sito;',
++    'spento lo strumento «Marca temporale», che non si rivolge a un servizio di marcatura riconosciuto;',
 +    'corretto l’OCR: il PDF ricercabile usciva senza il testo riconosciuto;',
 +    'menu in alto adattato alle voci in italiano e avviso per le conversioni da Office dentro il Portale.',
 +  ],
@@ -2872,7 +2953,7 @@ index 1e2e9f7..b18eb7f 100644
      ]
    },
 diff --git a/src/config/tools.ts b/src/config/tools.ts
-index 288620c..7b5a323 100644
+index 288620c..57e6c0f 100644
 --- a/src/config/tools.ts
 +++ b/src/config/tools.ts
 @@ -530,6 +530,7 @@ export const tools: Tool[] = [
@@ -2883,6 +2964,14 @@ index 288620c..7b5a323 100644
      icon: 'file-scan',
      category: 'convert-to-pdf',
      acceptedFormats: ['.djvu', '.djv'],
+@@ -872,6 +873,7 @@ export const tools: Tool[] = [
+   {
+     id: 'timestamp-pdf',
+     slug: 'timestamp-pdf',
++    disabled: true, // PDFViky: non interroga un servizio di marcatura (vedi LEGGIMI)
+     icon: 'clock',
+     category: 'secure-pdf',
+     acceptedFormats: ['.pdf'],
 diff --git a/src/lib/i18n/config.ts b/src/lib/i18n/config.ts
 index 16a366e..9e35aa8 100644
 --- a/src/lib/i18n/config.ts
@@ -3133,6 +3222,36 @@ index 16e6a2c..78a5434 100644
  
          this.worker.onmessage = (e: MessageEvent<WorkerMessage>) => {
            const data = e.data;
+diff --git a/src/lib/pdf/processors/markdown-to-pdf.ts b/src/lib/pdf/processors/markdown-to-pdf.ts
+index cb142cb..73e7e05 100644
+--- a/src/lib/pdf/processors/markdown-to-pdf.ts
++++ b/src/lib/pdf/processors/markdown-to-pdf.ts
+@@ -12,6 +12,7 @@ import type {
+ } from '@/types/pdf';
+ import { PDFErrorCode } from '@/types/pdf';
+ import { BasePDFProcessor } from '../processor';
++import { sanitizeUntrustedHtml } from '@/lib/utils/html-sanitizer';
+ 
+ 
+ /**
+@@ -322,7 +323,8 @@ export class MarkdownToPDFProcessor extends BasePDFProcessor {
+             this.updateProgress(20, 'Converting Markdown to HTML...');
+ 
+             // Convert markdown to HTML
+-            const htmlContent = await simpleMarkdownToHtml(markdownContent, mdOptions.gfm, mdOptions.syntaxHighlight);
++            // il Markdown è di chi carica il file: niente script, eventi o indirizzi pericolosi nella pagina
++            const htmlContent = sanitizeUntrustedHtml(await simpleMarkdownToHtml(markdownContent, mdOptions.gfm, mdOptions.syntaxHighlight));
+ 
+             if (this.checkCancelled()) {
+                 return this.createErrorOutput(
+@@ -387,6 +389,7 @@ export class MarkdownToPDFProcessor extends BasePDFProcessor {
+ 
+             // Create an iframe to isolate rendering (prevents layout changes on main page)
+             const iframe = document.createElement('iframe');
++            iframe.setAttribute('sandbox', 'allow-same-origin'); // nel riquadro non gira nessuno script
+             iframe.style.cssText = `
+                 position: fixed;
+                 left: -9999px;
 diff --git a/src/lib/pdf/processors/mobi-to-pdf.ts b/src/lib/pdf/processors/mobi-to-pdf.ts
 index 09d7734..da80002 100644
 --- a/src/lib/pdf/processors/mobi-to-pdf.ts
@@ -3456,80 +3575,6 @@ index 8504159..82456a7 100644
      } else {
          // Fallback: Fetch the file directly with progress
          const res = await fetch(url);
-diff --git a/src/components/tools/markdown-to-pdf/MarkdownToPDFTool.tsx b/src/components/tools/markdown-to-pdf/MarkdownToPDFTool.tsx
-index 0fcf919..b1a0263 100644
---- a/src/components/tools/markdown-to-pdf/MarkdownToPDFTool.tsx
-+++ b/src/components/tools/markdown-to-pdf/MarkdownToPDFTool.tsx
-@@ -10,7 +10,7 @@ import { Card } from '@/components/ui/Card';
- import { markdownToPDF, type MarkdownPageSize, type MarkdownTheme } from '@/lib/pdf/processors/markdown-to-pdf';
- import { FileType, Upload, Type, Eye, EyeOff } from 'lucide-react';
- import { marked } from 'marked';
--import { sanitizeHtml } from '@/lib/utils/html-sanitizer';
-+import { sanitizeUntrustedHtml } from '@/lib/utils/html-sanitizer';
- 
- export interface MarkdownToPDFToolProps {
-     /** Custom class name */
-@@ -303,7 +303,7 @@ Enjoy converting your Markdown to PDF!
-                                         prose prose-sm max-w-none
-                                         ${theme === 'dark' ? 'bg-gray-900 text-white prose-invert' : 'bg-white'}
-                                     `}
--                                    dangerouslySetInnerHTML={{ __html: sanitizeHtml(previewHtml) }}
-+                                    dangerouslySetInnerHTML={{ __html: sanitizeUntrustedHtml(previewHtml) }}
-                                 />
-                             </div>
-                         )}
-diff --git a/src/components/tools/pdf-to-markdown/PDFToMarkdownTool.tsx b/src/components/tools/pdf-to-markdown/PDFToMarkdownTool.tsx
-index 53123fb..7748827 100644
---- a/src/components/tools/pdf-to-markdown/PDFToMarkdownTool.tsx
-+++ b/src/components/tools/pdf-to-markdown/PDFToMarkdownTool.tsx
-@@ -11,7 +11,7 @@ import { Button } from '@/components/ui/Button';
- import { Card } from '@/components/ui/Card';
- import { pdfToMarkdown } from '@/lib/pdf/processors/pdf-to-markdown';
- import type { UploadedFile, ProcessOutput } from '@/types/pdf';
--import { sanitizeHtml } from '@/lib/utils/html-sanitizer';
-+import { sanitizeUntrustedHtml } from '@/lib/utils/html-sanitizer';
- 
- /**
-  * Generate a unique ID for files
-@@ -398,7 +398,7 @@ export function PDFToMarkdownTool({ className = '' }: PDFToMarkdownToolProps) {
-                                     prose-td:p-2 prose-td:border prose-td:border-gray-300
-                                     dark:prose-code:bg-gray-800 dark:prose-code:text-gray-200
-                                     dark:prose-th:bg-gray-800 dark:prose-td:border-gray-700 dark:prose-th:border-gray-700"
--                                    dangerouslySetInnerHTML={{ __html: sanitizeHtml(htmlContent) }}
-+                                    dangerouslySetInnerHTML={{ __html: sanitizeUntrustedHtml(htmlContent) }}
-                                 />
-                             ) : (
-                                 <pre className="p-4 rounded-lg bg-[hsl(var(--color-muted))] text-[hsl(var(--color-foreground))] overflow-x-auto text-sm font-mono whitespace-pre-wrap break-words">
-diff --git a/src/lib/pdf/processors/markdown-to-pdf.ts b/src/lib/pdf/processors/markdown-to-pdf.ts
-index cb142cb..73e7e05 100644
---- a/src/lib/pdf/processors/markdown-to-pdf.ts
-+++ b/src/lib/pdf/processors/markdown-to-pdf.ts
-@@ -12,6 +12,7 @@ import type {
- } from '@/types/pdf';
- import { PDFErrorCode } from '@/types/pdf';
- import { BasePDFProcessor } from '../processor';
-+import { sanitizeUntrustedHtml } from '@/lib/utils/html-sanitizer';
- 
- 
- /**
-@@ -322,7 +323,8 @@ export class MarkdownToPDFProcessor extends BasePDFProcessor {
-             this.updateProgress(20, 'Converting Markdown to HTML...');
- 
-             // Convert markdown to HTML
--            const htmlContent = await simpleMarkdownToHtml(markdownContent, mdOptions.gfm, mdOptions.syntaxHighlight);
-+            // il Markdown è di chi carica il file: niente script, eventi o indirizzi pericolosi nella pagina
-+            const htmlContent = sanitizeUntrustedHtml(await simpleMarkdownToHtml(markdownContent, mdOptions.gfm, mdOptions.syntaxHighlight));
- 
-             if (this.checkCancelled()) {
-                 return this.createErrorOutput(
-@@ -387,6 +389,7 @@ export class MarkdownToPDFProcessor extends BasePDFProcessor {
- 
-             // Create an iframe to isolate rendering (prevents layout changes on main page)
-             const iframe = document.createElement('iframe');
-+            iframe.setAttribute('sandbox', 'allow-same-origin'); // nel riquadro non gira nessuno script
-             iframe.style.cssText = `
-                 position: fixed;
-                 left: -9999px;
 diff --git a/src/lib/utils/html-sanitizer.ts b/src/lib/utils/html-sanitizer.ts
 index 1f11789..878594f 100644
 --- a/src/lib/utils/html-sanitizer.ts
@@ -3551,3 +3596,15 @@ index 1f11789..878594f 100644
  
  // Allowed HTML tags for safe rendering
  const ALLOWED_TAGS = new Set([
+diff --git a/src/lib/utils/search.ts b/src/lib/utils/search.ts
+index 96b8122..59a4d54 100644
+--- a/src/lib/utils/search.ts
++++ b/src/lib/utils/search.ts
+@@ -102,6 +102,7 @@ export function searchTools(
+   const results: SearchResult[] = [];
+ 
+   for (const tool of tools) {
++    if (tool.disabled) continue; // PDFViky: gli strumenti spenti non si trovano
+     // Get localized title and description if available
+     const localized = localizedContent?.[tool.id];
+     const toolName = localized?.title || tool.id.replace(/-/g, ' ');

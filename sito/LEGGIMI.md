@@ -1,7 +1,7 @@
 # PDFViky (app del Portale di tornil)
 
 Tutto per i PDF, dentro il browser: unire, dividere, comprimere, convertire, firmare, proteggere, riconoscere il
-testo. Oltre 130 strumenti; i file non vengono inviati a nessun server.
+testo. 130 strumenti; i file non vengono inviati a nessun server.
 
 **Questa cartella è compilata: non si modifica a mano.** Nasce da `compila.sh`, nella radice del repository. Lì c'è anche il
 `LEGGIMI.md` che spiega che cosa è stato cambiato, come si ricompila e come si aggiorna.
@@ -34,5 +34,6 @@ e l'archivio `sorgente/pdfviky-sorgente.tar.gz`. **Finché l'app è online non v
 - **Conversioni da Office dentro un riquadro**: funzionano `.docx`, `.xlsx` e `.csv`; per gli altri formati serve la
   scheda a parte (l'app lo dice e offre il tasto).
 - **«DjVu in PDF» è spento**: dipendeva da una libreria scaricata da un altro sito.
+- **«Marca temporale» è spenta**: non si rivolgeva a un servizio di marcatura riconosciuto.
 - I percorsi sono legati a `/apps/pdfviky`: con un altro indirizzo non funziona.
 - Lo Studio, il flusso di lavoro e parte dei messaggi sono in inglese, come in PDFCraft.
