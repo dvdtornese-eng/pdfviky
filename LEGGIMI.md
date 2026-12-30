@@ -75,6 +75,11 @@ La stessa ricetta dà gli stessi file: la data scritta nell'app e il nome della 
 - **DjVu in PDF: spento.** Dipende dalla libreria DjVu.js, che PDFCraft scarica da djvu.js.org a ogni uso. Per
   riaccenderlo: compilare DjVu.js dal suo sorgente (https://github.com/RussCoder/djvujs, licenza GPL 2 o successive),
   mettere `djvu.js` in `public/djvu/` e togliere `disabled: true` in `src/config/tools.ts`.
+- **Marca temporale: spenta.** Una marca temporale vale solo se la rilascia un servizio di marcatura riconosciuto, e
+  lo strumento di PDFCraft non ne interroga nessuno. Per riaccenderlo: collegarlo a un servizio vero (protocollo
+  RFC 3161), far passare la sua risposta nel PDF e togliere `disabled: true` in `src/config/tools.ts`.
+- **Strumenti spenti**: `disabled: true` li toglie anche dalla ricerca, dallo Studio e dal flusso di lavoro, dove
+  PDFCraft li lasciava.
 - **Dentro il Portale**: lo script `/assets/tornil-app.js` segna l'apertura; per le conversioni da Office compare
   un avviso con il tasto «Apri in una scheda a parte» (`src/components/common/AvvisoSchedaAParte.tsx`).
 - **Pagine**: «Riservatezza» riscritta (quella di PDFCraft parlava a nome di chi gestisce il loro sito); nuova
@@ -106,5 +111,5 @@ comunque i file `.docx`, `.xlsx` e `.csv` (strada di riserva di PDFCraft, senza 
   l'OCR circa 6 MB, i motori Python fino a 60 MB, LibreOffice 77 MB (una volta, poi resta nel browser).
 - I percorsi sono legati a `/apps/pdfviky`.
 - Lo **Studio**, il **flusso di lavoro** e parte dei messaggi degli strumenti sono in inglese anche in PDFCraft.
-- Marca temporale e firma remota contattano il servizio scelto da chi li usa: è il loro mestiere.
+- La firma remota contatta il servizio scelto da chi la usa: è il suo mestiere.
 - Le «domande frequenti» e le descrizioni degli strumenti sono le traduzioni italiane di PDFCraft, non riviste.
